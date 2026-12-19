@@ -16,22 +16,21 @@
         'tokenCredentialUri' => 'https://oauth2.googleapis.com/token',
       ]);
       $oauth2->setCode($_GET['code']);
-      $accessToken = $oauth2->fetchAuthToken()['access_token'] ?? null;
-      $idToken = $oauth2->fetchAuthToken()['id_token'] ?? null;
-      if (!$idToken) { return; }
+      $token = $oauth2->fetchAuthToken() ?? null;
+      if (!$token['id_token']) { return; }
       $guzzle = new GuzzleHttp\Client();
-      $response = $guzzle->get('https://oauth2.googleapis.com/tokeninfo', ['query' => ['id_token' => $idToken]]);
+      $response = $guzzle->get('https://oauth2.googleapis.com/tokeninfo', ['query' => ['id_token' => $token['id_token']]]);
       $uid = json_decode($response->getBody()->getContents(), true)['sub'];
       if (isset($uid)) {
         $stmt = $pdo->prepare("SELECT uuid FROM mwid_external_login WHERE provider = 'google' AND external_uid = ?");
         $stmt->execute([$uid]);
         $uuid = $stmt->fetchColumn();
         if (isset($uuid)) {
-          if ($accessToken) {
+          if ($token['access_token']) {
             $guzzle = new GuzzleHttp\Client();
             try {
               $guzzle->post('https://oauth2.googleapis.com/revoke', [
-                'form_params' => ['token' => $accessToken]
+                'form_params' => ['token' => $token['access_token']]
               ]);
             } catch (Exception $e) {
               $message = 'Googleの連携解除に失敗しました。Googleアカウント設定から手動で削除してください。';
@@ -79,7 +78,7 @@
   $title = 'MiikunWorld IDを削除｜MiikunWorld ID';
   $descr = 'MiikunWorld ID';
   $keywd = 'miikun95';
-  $url = 'https://id.miikun95.net/register/';
+  $url = 'https://id.miikun95.net/delete/';
   include "/srv/www/html/includes/01.html";
   include '/srv/www/html/includes/06.html';
 ?>
@@ -157,9 +156,10 @@
             <p id="status-label" class="hidden">読込中...</p>
           </div>
           <br>
-          <button id="register" disabled>削除</button><br><br>
+          <button id="delete" disabled>削除</button><br><br>
         </form><hr>
         <a href="/login/">ログイン</a><br><br>
+        <a href="/register/">登録</a><br><br>
         <a href="//miikun95.net/">MiikunWorld95に戻る</a>
 <?php } ?>
       </section>
@@ -205,7 +205,7 @@ if (!$deleted) { ?>
 /*
     <script nonce="<?php echo $GLOBALS['csp_nonce']; ?>">
       "use strict";
-      document.getElementById("register").addEventListener("click", function() {
+      document.getElementById("delete").addEventListener("click", function() {
         if (!window.PublicKeyCredential) {
           alert("お使いのブラウザはパスキーに対応していません。代わりに、Googleでサインインをお試しください。");
           return;
@@ -240,20 +240,20 @@ if (!$deleted) { ?>
           }
         }).then(function(credential) {
           grecaptcha.reset(widgetId);
-          var register = createXHR();
+          var delete = createXHR();
           var data = {
             name: document.getElementById("username").textContent.replace(/&/g, "&amp;").replace(/'/g, "&apos;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;").trim(),
             captcha: response,
             action: "REGISTRATION"
           };
-          register.open("POST", "/register/", true);
-          register.setRequestHeader("Content-Type", "application/json");
-          register.onload = function() {
-            if (register.status === 200) {
+          delete.open("POST", "/delete/", true);
+          delete.setRequestHeader("Content-Type", "application/json");
+          delete.onload = function() {
+            if (delete.status === 200) {
               document.getElementById("username").innerText = "";
             }
           };
-          register.send(JSON.stringify(data));
+          delete.send(JSON.stringify(data));
         }).catch(function(e) {});
       });
     </script>

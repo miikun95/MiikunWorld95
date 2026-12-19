@@ -1,8 +1,41 @@
 <?php
-  http_response_code(503);
-  $state = base64_encode(random_bytes(32));
-  $_SESSION['oauth_state'] = $state;
-  $recaptcha_act = 'LOGIN';
+  require '../vendor/autoload.php';
+  $is_external = isset($_GET['code']);
+  $pdo = new PDO('mysql:dbname=miikun_world_db;charset=utf8mb4', getenv('DB_USER'), getenv('DB_PASS'), [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+  ]);
+  if ($is_external === true) {
+  } else {
+    $oauth2 = new Google\Auth\OAuth2([
+      'clientId' => getenv('GOOGLE_CLIENT_ID'),
+      'clientSecret' => getenv('GOOGLE_CLIENT_SECRET'),
+      'redirectUri' => 'https://id.miikun95.net/register/',
+      'tokenCredentialUri' => 'https://oauth2.googleapis.com/token',
+    ]);
+    $oauth2->setCode($_GET['code']);
+    $idToken = $oauth2->fetchAuthToken()['id_token'] ?? null;
+    if (!$idToken) { return; }
+    $guzzle = new GuzzleHttp\Client();
+    $response = $guzzle->get('https://oauth2.googleapis.com/tokeninfo', ['query' => ['id_token' => $idToken]]);
+    $uid = json_decode($response->getBody()->getContents(), true)['sub'];
+    if (isset($uid)) {
+      $stmt = $pdo->prepare("SELECT uuid FROM mwid_external_login WHERE provider = 'google' AND external_uid = ?");
+      $stmt->execute([$uid]);
+      $uuid = $stmt->fetchColumn();
+      $stmt = $pdo->prepare("SELECT username FROM miikun_world_id WHERE uuid = ?");
+      $stmt->execute([$uuid]);
+      $username = $stmt->fetchColumn();
+      if ($uuid) {
+        $expr = date('Y-m-d H:i:s', strtotime('+30 days'));
+        $stmt = $pdo->prepare("INSERT INTO mwid_sessions (uuid, sessid, expr) VALUES (?, ?, ?)");
+        $stmt->execute([htmlspecialchars(trim($uuid), $_COOKIEhtmlspecialchars(trim($_COOKIE['__Secure-SESSID']), $expr]);
+        $state = base64_encode(random_bytes(32));
+        $_SESSION['oauth_state'] = $state;
+        $recaptcha_act = 'LOGIN';
+      }
+    }
+  }
   $query = 'label';
   $index = '0';
 ?>
@@ -69,8 +102,18 @@
     <hr>
     <main id="main">
       <section>
-        <h2>ユーザーログイン</h2>
-        <form>
+        <h2>ログイン</h2>
+        <button type="button" class="gsi-material-button" id="g-login" disabled>
+          <span class="gsi-material-button-state"></span>
+            <span class="gsi-material-button-content-wrapper">
+              <span class="gsi-material-button-icon">
+              <img src="/google-logo.svg" title="Google" alt="" width="20" height="20">
+            </span>
+            <span class="gsi-material-button-contents">Googleでログイン</span>
+          </span>
+        </button><br><br><hr>
+        <p>パスキー認証は工事中です</p>
+        <form method="POST" class="hidden">
           <label>
             ログインID
             <input type="text" name="loginid" placeholder="ログインID" autocomplete="username" required disabled><br>
@@ -84,52 +127,14 @@
           </div>
           <br>
           <button id="login" disabled>ログイン</button><br><br>
-        </form>
-        <a href="/register/">アカウントを持っていません</a><br><br>
+        </form><hr>
+        <a href="/register/">登録</a><br><br>
         <a href="/delete/">IDを削除</a><br><br>
         <a href="//miikun95.net/">MiikunWorld95に戻る</a>
-        <hr>
-        <h2>外部アカウントでログイン</h2>
-        <button type="button" class="gsi-material-button" id="g-login" disabled>
-          <span class="gsi-material-button-state"></span>
-            <span class="gsi-material-button-content-wrapper">
-              <span class="gsi-material-button-icon">
-              <img src="/google-logo.svg" title="Google" alt="" width="20" height="20">
-            </span>
-            <span class="gsi-material-button-contents">Googleでログイン</span>
-          </span>
-        </button>
-      <script nonce="<?php echo $GLOBALS['csp_nonce']; ?>">
+      </section>
+    </main>
+    <script nonce="<?php echo $GLOBALS['csp_nonce']; ?>">
       "use strict";
-      document.getElementById("login").addEventListener("click", async function() {
-        var loginId = document.getElementById("loginid").textContent;
-        await navigator.credentials.create({
-    publicKey: {
-            challenge: new Uint8Array(32),
-            rp: {
-              name: "miikunworld-id",
-              id: "id.miikun95.net"
-            },
-            user: {
-              id: new Uint8Array([65, 66, 67, 68, 69]).buffer,
-              name: loginId,
-              displayName: loginId
-            },
-            pubKeyCredParams: [
-              {alg: -7, type:"public-key"},
-        {alg: -257, type:"public-key"}
-            ],
-            excludeCredentials: [{
-              id: new Uint8Array([65, 66, 67, 68, 69]).buffer,
-              type: "public-key"
-            }],
-            authenticatorSelection: {
-              requireResidentKey: true,
-              userVerification: "preferred"
-            },
-    } 
-        });
-      });
       </script>
       <script nonce="<?php echo $GLOBALS['csp_nonce']; ?>">
         document.getElementById("g-login").addEventListener("click", oauthSignIn);
@@ -139,13 +144,12 @@
           form.setAttribute("action", "https://accounts.google.com/o/oauth2/v2/auth");
           var params = {
             "client_id": "20945063141-gqnclsi7fe466ado8u6c4svpvssi1kid.apps.googleusercontent.com",
-            "redirect_uri": "https://id.miikun95.net/login.html",
+            "redirect_uri": "https://id.miikun95.net/login/",
             "response_type": "code",
             "scope": "openid",
             "include_granted_scopes": "true",
             "state": "<?php echo $state ?>"
           };
-
           for (var p in params) {
             var input = document.createElement("input");
             input.setAttribute("type", "hidden");
@@ -153,7 +157,6 @@
             input.setAttribute("value", params[p]);
             form.appendChild(input);
           }
-
           document.body.appendChild(form);
           form.submit();
         }
@@ -180,6 +183,5 @@
         login.send(JSON.stringify(data));
       });
     </script>
-<?php include "/srv/www/html/includes/under-construction.html" ?>
   </body>
 </html>

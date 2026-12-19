@@ -22,18 +22,9 @@ include '/srv/www/html/includes/01.html'; ?>
     <script nonce="<?php echo $GLOBALS['csp_nonce']; ?>" type="application/ld+json">
       {
         "@context" : "https://schema.org",
-        "@type" : "WebSite",
-        "schemaVersion": "https://schema.org/docs/releases.html#v30.0",
-        "name" : "MiikunWorld95",
-        "alternateName": ["M.W.95"],
-        "url" : "https://miikun95.net/",
-        "archivedAt": "https://web.archive.org/web/miikun95.net/",
-        "inLanguage" : {
-          "@type": "Language",
-          "alternateName": "ja"
-        },
-        "author" : {
+        "@graph": [{
           "@type": "Person",
+          "@id": "https://miikun95.net/#person",
           "name": "miikun95",
           "givenName": "Taro",
           "familyName": "Mii",
@@ -54,211 +45,60 @@ include '/srv/www/html/includes/01.html'; ?>
             "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg",
             "https://www.blogger.com/profile/15531813508732080195"
           ]
-        },
-        "copyrightYear" : "2024",
-        "creator" : {
-          "@type": "Person",
-          "name": "miikun95",
-          "givenName": "Taro",
-          "familyName": "Mii",
-          "identifier": "miikun95",
-          "gender": "https://schema.org/Male",
-          "description": "miikun95",
-          "knowsLanguage": {
+        }, {
+          "@type" : "WebSite",
+          "name" : "MiikunWorld95",
+          "alternateName": ["M.W.95"],
+          "url" : "https://miikun95.net/",
+          "archivedAt": "https://web.archive.org/web/miikun95.net/",
+          "inLanguage" : {
             "@type": "Language",
             "alternateName": "ja"
           },
-          "image": "https://miikun95.net/miikun95.png",
-          "url": "https://miikun95.net/profile/",
-          "sameAs": [
-            "https://github.com/miikun95/",
-            "https://www.x.com/miikun95/",
-            "https://www.instagram.com/miikun.95/",
-            "https://www.facebook.com/miikun95/",
-            "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg",
-            "https://www.blogger.com/profile/15531813508732080195"
-          ]
-        },
-        "dateCreated": "2024-06-01T07:00:00+09:00"
-      }
-    </script>
-    <script type="application/ld+json" nonce="<?php echo $GLOBALS['csp_nonce']; ?>">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "name": "MiikunWorld95",
-        "url": "https://miikun95.net/",
-        "itemListElement": [{
-          "@type": "ListItem",
-          "position": 1,
+          "author" : { "@id": "https://miikun95.net/#person" },
+          "copyrightYear" : "2024",
+          "creator" : { "@id": "https://miikun95.net/#person" }
+        }, {
+          "@type": "WebPage",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "name": "MiikunWorld95",
+            "url": "https://miikun95.net/",
+            "itemListElement": [{
+              "@type": "ListItem",
+              "position": 1,
+              "name": "MiikunWorld95",
+              "item": {
+                "@type": "Thing",
+                "@id": "https://miikun95.net/"
+              }
+            }]
+          },
+          "author": { "@id": "https://miikun95.net/#person" },
+          "creator": { "@id": "https://miikun95.net/#person" },
+          "inLanguage" : {
+            "@type": "Language",
+            "alternateName": "ja"
+          },
+          "isFamilyFriendly": true,
+          "maintainer": { "@id": "https://miikun95.net/#person" },
+          "provider": { "@id": "https://miikun95.net/#person" },
+          "description": "<?php echo $descr; ?>",
           "name": "MiikunWorld95",
-          "item": {
-            "@type": "Thing",
-            "@id": "https://miikun95.net/"
-          }
-        }]
-      },
-      "author": {
-        "@type": "Person",
-        "name": "miikun95",
-        "givenName": "Taro",
-        "familyName": "Mii",
-        "identifier": "miikun95",
-        "gender": "https://schema.org/Male",
-        "description": "miikun95",
-        "knowsLanguage": {
-          "@type": "Language",
-          "alternateName": "ja"
-        },
-        "image": "https://miikun95.net/miikun95.png",
-        "url": "https://miikun95.net/profile/",
-        "sameAs": [
-          "https://github.com/miikun95/",
-          "https://www.x.com/miikun95/",
-          "https://www.instagram.com/miikun.95/",
-          "https://www.facebook.com/miikun95/",
-          "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg",
-          "https://www.blogger.com/profile/15531813508732080195"
-        ]
-      },
-      "creator": {
-        "@type": "Person",
-        "name": "miikun95",
-        "givenName": "Taro",
-        "familyName": "Mii",
-        "identifier": "miikun95",
-        "gender": "https://schema.org/Male",
-        "description": "miikun95",
-        "knowsLanguage": {
-          "@type": "Language",
-          "alternateName": "ja"
-        },
-        "image": "https://miikun95.net/miikun95.png",
-        "url": "https://miikun95.net/profile/",
-        "sameAs": [
-          "https://github.com/miikun95/",
-          "https://www.x.com/miikun95/",
-          "https://www.instagram.com/miikun.95/",
-          "https://www.facebook.com/miikun95/",
-          "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg",
-          "https://www.blogger.com/profile/15531813508732080195"
-        ]
-      },
-      "inLanguage" : {
-        "@type": "Language",
-        "alternateName": "ja"
-      },
-      "isFamilyFriendly": true,
-      "maintainer": {
-        "@type": "Person",
-        "name": "miikun95",
-        "givenName": "Taro",
-        "familyName": "Mii",
-        "identifier": "miikun95",
-        "gender": "https://schema.org/Male",
-        "description": "miikun95",
-        "knowsLanguage": {
-          "@type": "Language",
-          "alternateName": "ja"
-        },
-        "image": "https://miikun95.net/miikun95.png",
-        "url": "https://miikun95.net/profile/",
-        "sameAs": [
-          "https://github.com/miikun95/",
-          "https://www.x.com/miikun95/",
-          "https://www.instagram.com/miikun.95/",
-          "https://www.facebook.com/miikun95/",
-          "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg",
-          "https://www.blogger.com/profile/15531813508732080195"
-        ]
-      },
-      "provider": {
-        "@type": "Person",
-        "name": "miikun95",
-        "givenName": "Taro",
-        "familyName": "Mii",
-        "identifier": "miikun95",
-        "gender": "https://schema.org/Male",
-        "description": "miikun95",
-        "knowsLanguage": {
-          "@type": "Language",
-          "alternateName": "ja"
-        },
-        "image": "https://miikun95.net/miikun95.png",
-        "url": "https://miikun95.net/profile/",
-        "sameAs": [
-          "https://github.com/miikun95/",
-          "https://www.x.com/miikun95/",
-          "https://www.instagram.com/miikun.95/",
-          "https://www.facebook.com/miikun95/",
-          "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg",
-          "https://www.blogger.com/profile/15531813508732080195"
-        ]
-      },
-      "schemaVersion": "https://schema.org/docs/releases.html#v30.0",
-      "description": "<?php echo $descr; ?>",
-      "name": "MiikunWorld95",
-      "url": "https://miikun95.net/",
-      "archivedAt": "https://web.archive.org/web/miikun95.net/"
-    }
-    </script>
-    <script nonce="<?php echo $GLOBALS['csp_nonce']; ?>" type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ImageObject",
-      "schemaVersion": "https://schema.org/docs/releases.html#v30.0",
-      "author": {
-        "@type": "Person",
-        "name": "miikun95",
-        "givenName": "Taro",
-        "familyName": "Mii",
-        "identifier": "miikun95",
-        "gender": "https://schema.org/Male",
-        "description": "miikun95",
-        "knowsLanguage": {
-          "@type": "Language",
-          "alternateName": "ja"
-        },
-        "image": "https://miikun95.net/miikun95.png",
-        "url": "https://miikun95.net/profile/",
-        "sameAs": [
-          "https://www.blogger.com/profile/15531813508732080195",
-          "https://github.com/miikun95/",
-          "https://www.x.com/miikun95/",
-          "https://www.instagram.com/miikun.95/",
-          "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg"
-        ]
-      },
-      "creator": {
-        "@type": "Person",
-        "name": "miikun95",
-        "givenName": "Taro",
-        "familyName": "Mii",
-        "identifier": "miikun95",
-        "gender": "https://schema.org/Male",
-        "description": "miikun95",
-        "knowsLanguage": {
-          "@type": "Language",
-          "alternateName": "ja"
-        },
-        "image": "https://miikun95.net/miikun95.png",
-        "url": "https://miikun95.net/profile/",
-        "sameAs": [
-          "https://www.blogger.com/profile/15531813508732080195",
-          "https://github.com/miikun95/",
-          "https://www.x.com/miikun95/",
-          "https://www.instagram.com/miikun.95/",
-          "https://www.youtube.com/channel/UCG2I7k0jbXjyeNOzEc9Qitg"
-        ]
-      },
-      "contentUrl": "/miikun95.png",
-      "datePublished": "2024-01-10",
-      "description": "MiikunWorld95のミーくん",
-      "name": "ミーくん",
-      "copyrightNotice": "(C) 2024-2026 miikun95"
-    }
+          "url": "https://miikun95.net/",
+          "archivedAt": "https://web.archive.org/web/miikun95.net/"
+        }, {
+          "@type": "ImageObject",
+          "author": { "@id": "https://miikun95.net/#person" },
+          "contentUrl": "/miikun95.png",
+          "datePublished": "2024-01-10",
+          "description": "MiikunWorld95のミーくん",
+          "name": "ミーくん",
+          "copyrightNotice": "(C) 2024-2026 miikun95"
+        }],
+        "dateCreated": "2024-06-01T07:00:00+09:00",
+        "schemaVersion": "https://schema.org/docs/releases.html#v30.0"
+      }
     </script>
     <meta name="p:domain_verify" content="fe40048b0f4806d783bccbc8a64812a8">
     <meta name="facebook-domain-verification" content="a4b3dl78th09i3r0nfw8tpz70ockhi">
