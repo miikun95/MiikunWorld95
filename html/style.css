@@ -137,5 +137,16 @@ div[role="checkbox"] {
 .gsi-material-button:hover, .gsi-material-button:focus { border: 3px groove #747775 !important; }
 @media screen and (max-width: 767px) {
   [role="progressbar"], [role="progressbar"]::after { width: 200px; }
-  .menu-open { transform: translateX(0) !important; }
+  #menu-control[aria-expanded=true] {
+    background-image: url("/close.svg");
+    transform: translateY(128px);
+    transition-delay: 0.5s;
+  }
+  nav:has(#menu-control[aria-expanded="true"]) {
+    transform: translateY(-100%);
+  }
+  nav:has(#menu-control[aria-expanded="true"]) #menu {
+    transform: translateX(0) !important;
+    transition-delay: 0.5s;
+  }
 }

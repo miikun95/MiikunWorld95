@@ -91,10 +91,21 @@
         background-color: transparent;
         border: none;
       }
-      .menu {
+      #menu:has(#menu-control[aria-expanded="false"]) {
+        transform: translateX(0);
+      }
+      #menu {
         white-space: nowrap;
         overflow: auto;
       }
+      #menu-control {
+        width: 32px;
+        height: 32px;
+        background-size: contain;
+        transition: transform 0.5s ease-in-out;
+        z-index: 100001;
+      }
+      #menu-control[aria-expanded=false] { background-image: url("/menu.svg"); }
       li {
         background-color: transparent;
         display: inline-block;
@@ -103,14 +114,15 @@
         list-style: none;
         margin-right: 5px;
       }
-      li a {
+      .flex, li a {
         display: flex;
       }
-      #optout {
+      .optout {
         width: fit-content;
         color: #FFFFFF;
         background-color: #FF0000;
-        font-size: xxx-large;
+        font-size: xx-large;
+        font-style: italic;
         font-weight: bold;
         margin: 0 auto;
         transform-origin: center;
@@ -244,8 +256,13 @@
         .mobile { display: flex !important; }
         nav {
           display: flex;
+          top: 0;
+          left: 0;
           justify-content: space-between;
           align-items: left;
+          transition: transform 0.5s ease-in-out;
+          transform-origin: right;
+          transform: translateY(0%);
         }
         nav button, li button { border: none !important; }
         .right {
@@ -253,21 +270,21 @@
           margin-left: auto;
           margin-right: 10px;
         }
-        .menu {
+        #menu {
           display: flex;
           flex-direction: column;
           text-align: right;
-          justify-content: right;
-          align-items: right;
+          justify-content: flex-start;
           position: fixed;
           overflow: hidden;
-          top: 0;
+          top: 100px;
           right: 0;
+          padding-top: 16px;
           z-index: 100000;
           background-color: #A7D474;
           width: 100vw;
           height: 100vh;
-          transition: transform 0.5s ease-in;
+          transition: transform 0.5s ease-in-out;
           transform-origin: right;
           transform: translateX(100%);
         }

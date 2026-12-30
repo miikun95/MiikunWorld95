@@ -12,7 +12,8 @@
         <li><a href="//miikun95.net/privacy-policy/" rel="privacy-policy">プライバシーポリシー</a></li>
         <li><a href="//miikun95.net/cookie-policy/">Cookieポリシー</a></li>
         <li><a href="//miikun95.net/terms/" rel="terms-of-service">利用規約</a></li>
-        <li><a href="//miikun95.net/contact-us/">お問い合わせ</a></li>
+        <li><a href="//id.miikun95.net">MiikunWorld ID</a></li>
+        <li><a href="//miikun95.net/contact-us/">お問い合わせ／フィードバック</a></li>
         <li><a href="//miikun95.net/your-privacy-choice/"><img alt="プライバシーに関する選択のオプトアウト アイコン" src="/privacyoptions.svg" width="43" height="16">プライバシーに関する選択</a></li>
       </ul>
       <br><hr>
@@ -20,15 +21,15 @@
     </footer>
     <script nonce="<?php echo $GLOBALS['csp_nonce']; ?>">
       "use strict";
+      var nav = document.querySelector("nav");
       var menu = document.getElementById("menu");
-      var menuOpen = document.getElementById("menu-open");
-      var menuClose = document.getElementById("menu-close");
-      menuOpen.addEventListener("click", function() {
-        menu.setAttribute("class", "menu menu-open");
-      });
-
-      menuClose.addEventListener("click", function() {
-        menu.setAttribute("class", "menu");
+      var menuControl = document.getElementById("menu-control");
+      menuControl.addEventListener("click", function() {
+        if (menuControl.getAttribute("aria-expanded") === "false") {
+          menuControl.setAttribute("aria-expanded", "true");
+        } else {
+          menuControl.setAttribute("aria-expanded", "false");
+        }
       });
     </script>
     <script type="module" nonce="<?php echo $GLOBALS['csp_nonce']; ?>">
