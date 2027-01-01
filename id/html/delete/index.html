@@ -25,7 +25,7 @@
         $stmt = $pdo->prepare("SELECT uuid FROM mwid_external_login WHERE provider = 'google' AND external_uid = ?");
         $stmt->execute([$uid]);
         $uuid = $stmt->fetchColumn();
-        if (isset($uuid)) {
+        if ($uuid) {
           if ($token['access_token']) {
             $guzzle = new GuzzleHttp\Client();
             try {
@@ -69,7 +69,6 @@
 */
     } else { return; }
   })();
-  http_response_code(503);
   $state = base64_encode(random_bytes(32));
   $_SESSION['oauth_state'] = $state;
   $recaptcha_act = 'REGISTRATION';

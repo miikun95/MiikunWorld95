@@ -99,7 +99,6 @@
       } else { return; }
     } else { return; }
   })();
-  http_response_code(503);
   $state = base64_encode(random_bytes(32));
   $_SESSION['oauth_state'] = $state;
   $recaptcha_act = 'REGISTRATION';
