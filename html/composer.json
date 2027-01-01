@@ -1,6 +1,0 @@
-{
-    "require": {
-        "google/cloud-recaptcha-enterprise": "^2.3",
-        "google/auth": "^1.55"
-    }
-}

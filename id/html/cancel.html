@@ -1,5 +1,5 @@
 <?php
-require_once 'vendor/autoload.php';
+require_once '/srv/www/vendor/autoload.php';
 $client = new Google\Client();
 if (isset($_SESSION['access_token'])) {
   $client->revokeToken($_SESSION['access_token']);

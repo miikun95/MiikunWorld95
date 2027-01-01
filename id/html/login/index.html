@@ -1,5 +1,5 @@
 <?php
-  require '../vendor/autoload.php';
+  require_once '/srv/www/vendor/autoload.php';
   $is_external = isset($_GET['code']);
   $pdo = new PDO('mysql:dbname=miikun_world_db;charset=utf8mb4', getenv('DB_USER'), getenv('DB_PASS'), [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
