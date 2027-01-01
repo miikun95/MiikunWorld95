@@ -1,8 +1,4 @@
 {
-  "devDependencies": {
-    "ttf2eot": "^3.1.0",
-    "workbox-cli": "^7.3.0"
-  },
   "dependencies": {
     "qrcode-generator": "^2.0.4"
   }
